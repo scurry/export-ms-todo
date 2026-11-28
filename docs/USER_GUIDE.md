@@ -20,7 +20,7 @@ Comprehensive guide to using Export MS Todo.
 
 ### Prerequisites
 
-- **Ruby 3.2 or higher**
+- **Ruby 4.0 or higher**
   - Check: `ruby --version`
   - Install: https://www.ruby-lang.org/en/documentation/installation/
 - **Bundler**
@@ -514,9 +514,9 @@ Line 2  → Preserved in DESCRIPTION field
 
 **Problem:** "Ruby version too old"
 
-**Solution:** Install Ruby 3.2+:
-- macOS: `brew install ruby@3.2`
-- Ubuntu: `sudo apt install ruby3.2`
+**Solution:** Install Ruby 4.0+:
+- macOS: `brew install ruby`
+- Linux: use a version manager such as [rbenv](https://github.com/rbenv/rbenv) or [mise](https://mise.jdx.dev/) (`rbenv install 4.0.10`)
 - Windows: https://rubyinstaller.org/
 
 ---
@@ -568,7 +568,7 @@ A: Yes, MS Todo checklist items become Todoist subtasks (INDENT=2).
 A: Yes! See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Q: What's the tech stack?**
-A: Ruby 3.2+, Thor (CLI), Sinatra (API), HTTParty (HTTP), RSpec (tests).
+A: Ruby 4.0+, Thor (CLI), Sinatra (API), HTTParty (HTTP), RSpec (tests).
 
 **Q: Where's the code?**
 A: https://github.com/scurry/export-ms-todo

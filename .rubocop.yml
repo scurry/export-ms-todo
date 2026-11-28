@@ -1,29 +1,14 @@
-require:
+plugins:
   - rubocop-rspec
 
 AllCops:
   NewCops: enable
-  TargetRubyVersion: 3.4
+  TargetRubyVersion: 4.0
   SuggestExtensions: false
   Exclude:
     - 'vendor/**/*'
     - 'tmp/**/*'
     - 'spec/fixtures/**/*'
-
-# Disable extension departments not applicable to this project (uses Sinatra, not Rails)
-# rubocop-rspec automatically loads these as dependencies, but they're not relevant
-# Note: Department-level "Enabled: false" doesn't work, so we exclude all files
-Capybara:
-  Exclude:
-    - '**/*'
-
-FactoryBot:
-  Exclude:
-    - '**/*'
-
-RSpecRails:
-  Exclude:
-    - '**/*'
 
 # Style preferences aligned with existing codebase
 Style/StringLiterals:

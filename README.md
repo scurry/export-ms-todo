@@ -71,7 +71,7 @@ Originally created for personal use, shared openly to help others migrate their 
 
 ### Prerequisites
 
-- Ruby 3.2 or higher
+- Ruby 4.0 or higher
 - Microsoft account with To Do tasks
 - MS Graph API token ([Get it here](https://developer.microsoft.com/en-us/graph/graph-explorer))
 

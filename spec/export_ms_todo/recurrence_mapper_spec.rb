@@ -130,7 +130,7 @@ RSpec.describe ExportMsTodo::RecurrenceMapper do
         recurrence = { 'pattern' => { 'type' => 'unknownPattern', 'interval' => 1 } }
 
         expect { mapper.map(recurrence) }.not_to raise_error
-        expect(mapper.map(recurrence)).to match(/every/)
+        expect(mapper.map(recurrence)).to include('every')
       end
 
       it 'logs warning for unknown patterns' do
