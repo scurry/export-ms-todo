@@ -81,7 +81,7 @@ Export MS Todo follows these core principles:
 
 ### Prerequisites
 
-- **Ruby 3.2+**
+- **Ruby 4.0+**
   ```bash
   ruby --version
   # ruby 3.2.0 or higher

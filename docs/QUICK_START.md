@@ -13,7 +13,7 @@ cd export-ms-todo
 bundle install
 ```
 
-**Requirements:** Ruby 3.2+
+**Requirements:** Ruby 4.0+
 
 ## Step 2: Get Your Access Token (2 minutes)
 
