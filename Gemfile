@@ -17,7 +17,7 @@ group :development, :test do
   gem 'rack-test', '~> 2.3'
   gem 'rspec', '~> 3.13'
   gem 'vcr', '~> 6.4'
-  gem 'webmock', '~> 3.42'
+  gem 'webmock', '~> 4.0'
 end
 
 group :development do
