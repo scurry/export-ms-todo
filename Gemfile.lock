@@ -102,7 +102,7 @@ GEM
       lint_roller (~> 1.1)
       rubocop (~> 1.92)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.0)
+    rubyzip (3.7.1)
     sinatra (4.2.2)
       logger (>= 1.6.0)
       mustermann (~> 3.0)
