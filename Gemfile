@@ -7,7 +7,7 @@ ruby '~> 4.0'
 
 gem 'dotenv', '~> 3.0'
 gem 'httparty', '~> 0.25'
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.2'
 gem 'rubyzip', '~> 3.7'
 gem 'sinatra', '~> 4.2', '>= 4.2.2'
 gem 'thor', '~> 1.5'
