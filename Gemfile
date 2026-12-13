@@ -7,7 +7,7 @@ ruby '~> 4.0'
 
 gem 'dotenv', '~> 3.0'
 gem 'httparty', '~> 0.25'
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.2'
 gem 'rubyzip', '~> 3.7'
 gem 'sinatra', '~> 4.2', '>= 4.2.2'
 gem 'thor', '~> 1.5'
@@ -17,7 +17,7 @@ group :development, :test do
   gem 'rack-test', '~> 2.3'
   gem 'rspec', '~> 3.13'
   gem 'vcr', '~> 6.4'
-  gem 'webmock', '~> 3.42'
+  gem 'webmock', '~> 4.4'
 end
 
 group :development do
