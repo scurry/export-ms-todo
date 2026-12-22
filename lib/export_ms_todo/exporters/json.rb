@@ -8,15 +8,17 @@ module ExportMsTodo
   module Exporters
     class JSON
       def export(grouped_tasks)
-        grouped_tasks.map do |group|
+        files_by_list = grouped_tasks.map do |group|
           list = group[:list]
           tasks = group[:tasks]
 
-          {
+          [{
             filename: Utils.sanitize_filename(list['displayName'], 'json'),
             content: generate_json(list, tasks)
-          }
+          }]
         end
+
+        Utils.with_unique_filenames(files_by_list)
       end
 
       # Every list in one JSON document.

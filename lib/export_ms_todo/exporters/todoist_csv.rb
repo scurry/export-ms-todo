@@ -17,7 +17,7 @@ module ExportMsTodo
       ].freeze
 
       def export(grouped_tasks)
-        grouped_tasks.flat_map do |group|
+        files_by_list = grouped_tasks.map do |group|
           list = group[:list]
           tasks = group[:tasks]
 
@@ -29,6 +29,8 @@ module ExportMsTodo
             TaskChunker.new(list, tasks, self, MAX_TASKS_PER_FILE).export
           end
         end
+
+        Utils.with_unique_filenames(files_by_list)
       end
 
       # Every list in one CSV. Each list becomes a Todoist section, so its name

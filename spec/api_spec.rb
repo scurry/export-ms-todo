@@ -55,6 +55,27 @@ RSpec.describe 'ExportMsTodo API' do
       expect(last_response.status).to eq(400)
     end
 
+    def export_lists(*names)
+      groups = names.map { |name| { list: { 'id' => name, 'displayName' => name }, tasks: [] } }
+      allow_any_instance_of(ExportMsTodo::TaskRepository).to receive(:fetch_all_tasks).and_return(groups)
+      post '/export', token: valid_token
+    end
+
+    it 'marks ZIP file names as UTF-8 and keeps every list' do
+      export_lists('Café', 'café!', '☕')
+
+      entries = Zip::File.open_buffer(StringIO.new(last_response.body)).entries
+      expect(entries.map { |entry| entry.name.dup.force_encoding('UTF-8') })
+        .to contain_exactly('Café.csv', 'café-.csv', 'list.csv')
+      expect(entries.map(&:gp_flags)).to include(a_value >= 0x800)
+    end
+
+    it 'encodes the name of a single download' do
+      export_lists('Café')
+
+      expect(last_response.headers['Content-Disposition']).to eq("attachment; filename*=UTF-8''Caf%C3%A9.csv")
+    end
+
     it 'validates format parameter' do
       post '/export', token: valid_token, format: 'invalid'
 

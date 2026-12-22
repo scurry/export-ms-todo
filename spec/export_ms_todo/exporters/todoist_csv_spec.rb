@@ -196,4 +196,34 @@ RSpec.describe ExportMsTodo::Exporters::TodoistCSV do
       expect(result).to match(/Caf.*Tasks\.csv/)
     end
   end
+
+  describe 'file names for lists with similar names' do
+    def group(name, task_count = 1)
+      tasks = Array.new(task_count) { |i| ExportMsTodo::Task.new('id' => i.to_s, 'title' => "#{name} #{i}") }
+      { list: { 'id' => name, 'displayName' => name }, tasks: tasks }
+    end
+
+    def names(*groups)
+      exporter.export(groups).map { |file| file[:filename] }
+    end
+
+    it 'never gives two files the same name' do
+      expect(names(group('☕'), group('🎁'), group('Work!'), group('work?')))
+        .to eq(['list.csv', 'list (2).csv', 'Work-.csv', 'work- (2).csv'])
+    end
+
+    it 'keeps the parts of a split list together' do
+      expect(names(group('Work-1'), group('Work', 301)))
+        .to eq(['Work-1.csv', 'Work (2)-1.csv', 'Work (2)-2.csv'])
+    end
+
+    it 'keeps letters from other scripts' do
+      expect(names(group('Café'), group('買い物'))).to eq(['Café.csv', '買い物.csv'])
+    end
+
+    it 'does the same for JSON' do
+      files = ExportMsTodo::Exporters::JSON.new.export([group('☕'), group('🎁')])
+      expect(files.map { |file| file[:filename] }).to eq(['list.json', 'list (2).json'])
+    end
+  end
 end

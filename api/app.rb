@@ -2,10 +2,12 @@
 
 # api/app.rb
 require 'dotenv/load' if ENV['RACK_ENV'] != 'production'
+require 'erb'
 require 'sinatra/base'
 require 'json'
 require 'zip'
 require_relative '../lib/export_ms_todo'
+require_relative '../lib/export_ms_todo/zip_names'
 require_relative '../lib/export_ms_todo/graph_client'
 require_relative '../lib/export_ms_todo/task_repository'
 require_relative '../lib/export_ms_todo/exporters/todoist_csv'
@@ -75,6 +77,9 @@ module ExportMsTodo
         file = files.first
         content_type format == 'json' ? 'application/json' : 'text/csv'
         attachment file[:filename]
+        # Header values are ASCII; this form carries names such as "Café.csv".
+        headers['Content-Disposition'] = "attachment; filename*=UTF-8''#{ERB::Util.url_encode(file[:filename])}" \
+          unless file[:filename].ascii_only?
         file[:content]
       else
         # Create ZIP
