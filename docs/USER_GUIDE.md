@@ -127,7 +127,9 @@ bundle exec bin/export-ms-todo export --format csv
 bundle exec bin/export-ms-todo export --single-file --output combined.csv
 ```
 
-**Note:** Todoist CSV import limit is 300 tasks per file. If you have more tasks, they'll be split across multiple files automatically.
+Each list becomes a section in the CSV, or an entry under `lists` in JSON.
+
+**Note:** Todoist can import at most 300 tasks per CSV file. A single file is never split, so if you have more than 300 tasks, leave out `--single-file` to get files that Todoist can import.
 
 #### Provide Token via CLI
 

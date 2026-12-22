@@ -31,6 +31,21 @@ module ExportMsTodo
         end
       end
 
+      # Every list in one CSV. Each list becomes a Todoist section, so its name
+      # stays attached to its tasks after import.
+      def export_combined(grouped_tasks)
+        content = CSV.generate(force_quotes: true) do |csv|
+          csv << TODOIST_HEADERS
+
+          grouped_tasks.each do |group|
+            csv << ['section', group[:list]['displayName'], *Array.new(TODOIST_HEADERS.size - 2, '')]
+            group[:tasks].each { |task| add_task_rows(csv, task) }
+          end
+        end
+
+        { filename: 'ms-todo-export.csv', content: content }
+      end
+
       def generate_csv(_list, tasks)
         CSV.generate(headers: true, write_headers: true, force_quotes: true) do |csv|
           csv << TODOIST_HEADERS

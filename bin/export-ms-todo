@@ -84,10 +84,10 @@ module ExportMsTodo
                    Exporters::TodoistCSV.new
                  end
 
-      files = exporter.export(grouped_tasks)
+      files = config.single_file ? [exporter.export_combined(grouped_tasks)] : exporter.export(grouped_tasks)
 
       # Write files
-      if config.single_file || files.size == 1
+      if files.size == 1
         # Single file output
         file = files.first
         output_path = config.output_path
@@ -109,6 +109,13 @@ module ExportMsTodo
 
       # Print summary
       reporter.print_summary
+
+      # Todoist rejects CSV imports over the task limit
+      total_tasks = grouped_tasks.sum { |group| group[:tasks].sum(&:total_task_count) }
+      if config.single_file && config.output_format == 'csv' && total_tasks > Exporters::TodoistCSV::MAX_TASKS_PER_FILE
+        say "\n⚠️  This file has #{total_tasks} tasks, over Todoist's 300-task import limit.", :yellow
+        say '   Run again without --single-file to get files Todoist can import.'
+      end
 
       # Show chunked file warnings
       chunked_lists = files.select { |f| f[:total_parts] && f[:total_parts] > 1 }

@@ -68,10 +68,10 @@ module ExportMsTodo
                    Exporters::TodoistCSV.new
                  end
 
-      files = exporter.export(grouped_tasks)
+      files = single_file ? [exporter.export_combined(grouped_tasks)] : exporter.export(grouped_tasks)
 
       # Return response
-      if single_file || files.size == 1
+      if files.size == 1
         file = files.first
         content_type format == 'json' ? 'application/json' : 'text/csv'
         attachment file[:filename]
