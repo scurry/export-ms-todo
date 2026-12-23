@@ -8,31 +8,45 @@ module ExportMsTodo
   module Exporters
     class JSON
       def export(grouped_tasks)
-        grouped_tasks.map do |group|
+        files_by_list = grouped_tasks.map do |group|
           list = group[:list]
           tasks = group[:tasks]
 
-          {
+          [{
             filename: Utils.sanitize_filename(list['displayName'], 'json'),
             content: generate_json(list, tasks)
-          }
+          }]
         end
+
+        Utils.with_unique_filenames(files_by_list)
+      end
+
+      # Every list in one JSON document.
+      def export_combined(grouped_tasks)
+        data = {
+          lists: grouped_tasks.map { |group| list_to_hash(group[:list], group[:tasks]) },
+          task_count: grouped_tasks.sum { |group| group[:tasks].size },
+          exported_at: Time.now.iso8601
+        }
+
+        { filename: 'ms-todo-export.json', content: ::JSON.pretty_generate(data) }
       end
 
       private
 
       def generate_json(list, tasks)
-        data = {
+        ::JSON.pretty_generate(list_to_hash(list, tasks).merge(exported_at: Time.now.iso8601))
+      end
+
+      def list_to_hash(list, tasks)
+        {
           list: {
             id: list['id'],
             displayName: list['displayName']
           },
           tasks: tasks.map { |task| task_to_hash(task) },
-          task_count: tasks.size,
-          exported_at: Time.now.iso8601
+          task_count: tasks.size
         }
-
-        ::JSON.pretty_generate(data)
       end
 
       def task_to_hash(task)

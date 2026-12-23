@@ -17,7 +17,7 @@ module ExportMsTodo
       ].freeze
 
       def export(grouped_tasks)
-        grouped_tasks.flat_map do |group|
+        files_by_list = grouped_tasks.map do |group|
           list = group[:list]
           tasks = group[:tasks]
 
@@ -29,6 +29,23 @@ module ExportMsTodo
             TaskChunker.new(list, tasks, self, MAX_TASKS_PER_FILE).export
           end
         end
+
+        Utils.with_unique_filenames(files_by_list)
+      end
+
+      # Every list in one CSV. Each list becomes a Todoist section, so its name
+      # stays attached to its tasks after import.
+      def export_combined(grouped_tasks)
+        content = CSV.generate(force_quotes: true) do |csv|
+          csv << TODOIST_HEADERS
+
+          grouped_tasks.each do |group|
+            csv << ['section', group[:list]['displayName'], *Array.new(TODOIST_HEADERS.size - 2, '')]
+            group[:tasks].each { |task| add_task_rows(csv, task) }
+          end
+        end
+
+        { filename: 'ms-todo-export.csv', content: content }
       end
 
       def generate_csv(_list, tasks)
